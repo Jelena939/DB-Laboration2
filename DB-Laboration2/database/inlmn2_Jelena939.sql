@@ -71,3 +71,9 @@ alter table visit
 add constraint check_visit_fee check (fee >= 0);
 -- kontrollerar att regeln lagts till
 show create table visit;
+-- Bryter mot unique regeln med en befintlig tel nr. - insättningen blir avisad
+insert into owner (name, phone)
+values('Julia', '070-111 11 11');
+-- Bryter mot foreign key-regeln med en obefintlig foreign key
+insert into pet (name, owner_id, species)
+values('Kex', 111, 'Hund');
