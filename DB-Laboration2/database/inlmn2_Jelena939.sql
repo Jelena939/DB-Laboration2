@@ -59,3 +59,15 @@ select pet_id, visit_date, diagnosis, fee from visit order by visit_id;
 select count(*) from owner;
 select count(*) from pet;
 select count(*) from visit;
+
+-- lägger till unique-regel för tel nr
+alter table owner
+add constraint unique_owner_phone unique (phone);
+-- Kontrollerar att regeln finns:
+show create table owner;
+
+-- lägger till check point för fee amount
+alter table visit
+add constraint check_visit_fee check (fee >= 0);
+-- kontrollerar att regeln lagts till
+show create table visit;
