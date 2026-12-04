@@ -107,3 +107,4 @@ commit;
 -- Kontrollerar hur många owners vi har och får 5 ägare, vilket är rätt.
 select count(*) from owner;
 
+show create table pet;
