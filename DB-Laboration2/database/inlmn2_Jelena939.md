@@ -10,14 +10,20 @@ Del B: Skydda data (LR 4)
 För att inte bryta mot foreign key-regeln måste id med en foreign key existera i den andra tabellen, alltså där den är en primary key. Jag testar därför att lägga till i pet tabellen en rad med obefintlig owner-id. Jag får ett felmeddelande om att jag bryter mot foreign key constraint: [23000][1452] Cannot add or update a child row: a foreign key constraint fails (`vetclinic`.`pet`, CONSTRAINT `pet_ibfk_1` FOREIGN KEY (`owner_id`) REFERENCES `owner` (`owner_id`)). 
 
 Del C: Java mot databasen (LR 5)
-7. Egen SQL från JDBC: "select pet_id, name, species from pet order by pet_id";
-Hibernate genererade ungefär samma fråga:    
-select
-   p1_0.pet_id,
-   p1_0.name,
-   p1_0.species
+7. Egen SQL från JDBC: 
+select pet_id, name, species from pet order by pet_id; den hämtar data i följande form: 
+   1 | Rex | Hund
+   2 | Misse | Katt
+   3 | Bella | Hund
+   4 | Pelle | Kanin
+   5 | Marquise | Katt 
+
+Hibernate genererade ungefär samma fråga:
+select p1_0.pet_id, p1_0.name, p1_0.species
    from pet p1_0
-   order by p1_0.pet_id.
+   order by p1_0.pet_id. 
+Och sedan hämtar den data t.ex. Pet{petId=1', name=Rex', species=Hund} osv.
+
 Bägge frågor hämtar samma data. Skillnaden: jag skriver SQL:en direkt med JDBC; Hibernate tar en JPQL-fråga om entiteten Pet och genererar SQL.
 
 
